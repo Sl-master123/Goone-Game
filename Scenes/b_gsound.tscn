@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmt4sj8lmr2m8"]
+
+[ext_resource type="AudioStream" uid="uid://bv5m4clknpfy8" path="res://Assets/Sprites/game music.mp3" id="1_uwmmf"]
+
+[node name="BGsound" type="AudioStreamPlayer2D" unique_id=752158760]
+stream = ExtResource("1_uwmmf")
+autoplay = true
+bus = &"BGsound"

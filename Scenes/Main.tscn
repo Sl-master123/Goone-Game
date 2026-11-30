@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://wg57tr8wip6x"]
+
+[ext_resource type="Script" uid="uid://dbed83emj1u7c" path="res://Scripts/Main.gd" id="1_r150o"]
+[ext_resource type="Texture2D" uid="uid://cd0cdrvb4a0fo" path="res://Assets/Sprites/background_/Pixel Art Platformer Menu.png" id="2_idj7w"]
+
+[node name="Main" type="Node2D" unique_id=349592290]
+script = ExtResource("1_r150o")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1582300455]
+z_index = -1
+texture_filter = 1
+offset_right = 1155.0
+offset_bottom = 683.0
+texture = ExtResource("2_idj7w")
+
+[node name="Button" type="Button" parent="." unique_id=133883214]
+offset_left = 270.0
+offset_top = 217.0
+offset_right = 886.0
+offset_bottom = 339.0
+theme_override_font_sizes/font_size = 50
+
+[node name="Button2" type="Button" parent="." unique_id=1041168884]
+offset_left = 271.0
+offset_top = 383.0
+offset_right = 885.0
+offset_bottom = 505.0
+theme_override_font_sizes/font_size = 50
+
+[node name="Label" type="Label" parent="." unique_id=1301015838]
+offset_left = 734.0
+offset_top = 107.0
+offset_right = 957.0
+offset_bottom = 130.0
+text = "Developed By Vikum Kalhara"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
