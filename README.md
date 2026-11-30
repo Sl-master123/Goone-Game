@@ -8,6 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Desktop-2D3748?style=for-the-badge&logo=windows&logoColor=white)](#)
 [![Genre](https://img.shields.io/badge/Genre-2D%20Platformer-FF6B6B?style=for-the-badge)](#)
 [![Status](https://img.shields.io/badge/Status-Active%20Development-success?style=for-the-badge)](#)
+<img width="1151" height="684" alt="Screenshot 2026-11-30 135214" src="https://github.com/user-attachments/assets/c81d0153-80e4-422c-bd3d-0c710441ffd3" />
 
 <p align="center">
   <a href="#-features">Features</a> •
@@ -101,6 +102,9 @@ goone/
    - Press <kbd>F5</kbd> (or the **Play** button in the top-right corner) to run the project.
 
 ---
+<img width="1150" height="627" alt="image" src="https://github.com/user-attachments/assets/4c42416a-0952-40d9-aa0c-5ec0dee3f317" />
+<img width="1153" height="683" alt="image" src="https://github.com/user-attachments/assets/578313fb-166b-40f0-b386-d6d509019b8f" />
+
 
 ## 🛠️ Built With
 
@@ -122,5 +126,6 @@ goone/
 ---
 
 ## 📄 License
+Vikum Kalhara
 
 This project is open source and available under the [MIT License](LICENSE) (or your preferred license).
