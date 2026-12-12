@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_left_normal.svg" id="1_left_n"]
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_left_pressed.svg" id="2_left_p"]
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_right_normal.svg" id="3_right_n"]
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_right_pressed.svg" id="4_right_p"]
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_jump_normal.svg" id="5_jump_n"]
+[ext_resource type="Texture2D" path="res://Assets/UI/btn_jump_pressed.svg" id="6_jump_p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_move"]
+radius = 56.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jump"]
+radius = 60.0
+
+[node name="MobileControls" type="CanvasLayer"]
+layer = 10
+
+[node name="ControlsRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftGroup" type="Control" parent="ControlsRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LeftButton" type="TouchScreenButton" parent="ControlsRoot/LeftGroup"]
+position = Vector2(36, -136)
+texture_normal = ExtResource("1_left_n")
+texture_pressed = ExtResource("2_left_p")
+shape = SubResource("CircleShape2D_move")
+passby_press = true
+action = &"ui_left"
+
+[node name="RightButton" type="TouchScreenButton" parent="ControlsRoot/LeftGroup"]
+position = Vector2(158, -136)
+texture_normal = ExtResource("3_right_n")
+texture_pressed = ExtResource("4_right_p")
+shape = SubResource("CircleShape2D_move")
+passby_press = true
+action = &"ui_right"
+
+[node name="RightGroup" type="Control" parent="ControlsRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JumpButton" type="TouchScreenButton" parent="ControlsRoot/RightGroup"]
+position = Vector2(-140, -138)
+texture_normal = ExtResource("5_jump_n")
+texture_pressed = ExtResource("6_jump_p")
+shape = SubResource("CircleShape2D_jump")
+action = &"ui_accept"

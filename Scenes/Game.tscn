@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://brlpjpx1ichsf" path="res://Scenes/new_tile_set.tres" id="2_gl6un"]
 [ext_resource type="Script" uid="uid://bmsm6mt7vni36" path="res://Scripts/player_dead_zone.gd" id="4_kldst"]
 [ext_resource type="PackedScene" uid="uid://d2nucg8i4i7um" path="res://Scenes/Gem.tscn" id="5_b2bpf"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileControls.tscn" id="6_mctrl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(754, 20)
@@ -118,6 +119,8 @@ position = Vector2(1693, -82)
 
 [node name="Player" parent="." unique_id=1519443651 instance=ExtResource("1_iukft")]
 z_index = 5
+
+[node name="MobileControls" parent="." instance=ExtResource("6_mctrl")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=92847145]
 texture_filter = 1
