@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/game_hud.gd" id="1_hud_gd"]
+[ext_resource type="Texture2D" uid="uid://dnsnqxvqxanvh" path="res://Assets/Sprites/gem.png" id="2_gem"]
+[ext_resource type="Texture2D" path="res://Assets/UI/icon_heart.svg" id="3_heart"]
+[ext_resource type="Texture2D" path="res://Assets/UI/icon_trophy.svg" id="4_trophy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_panel"]
+bg_color = Color(0.059, 0.082, 0.141, 0.76)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.22)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem_icon"]
+atlas = ExtResource("2_gem")
+region = Rect2(0, 0, 15, 13)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.118, 0.149, 0.231, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gem_fill"]
+bg_color = Color(0.133, 0.827, 0.933, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.133, 0.773, 0.369, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_win_card"]
+bg_color = Color(0.075, 0.102, 0.176, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.984, 0.749, 0.141, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
+bg_color = Color(0.086, 0.639, 0.29, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.525, 0.937, 0.675, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green_hover"]
+bg_color = Color(0.133, 0.773, 0.369, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.863, 0.988, 0.906, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+bg_color = Color(0.184, 0.235, 0.349, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary_hover"]
+bg_color = Color(0.259, 0.322, 0.467, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.5)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="GameHUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud_gd")
+
+[node name="HudPanel" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 266.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="HudPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HudPanel/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="LevelLabel" type="Label" parent="HudPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.984, 0.749, 0.141, 1)
+theme_override_font_sizes/font_size = 15
+text = "LEVEL 1 / 10"
+
+[node name="GemsRow" type="HBoxContainer" parent="HudPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="GemIcon" type="TextureRect" parent="HudPanel/MarginContainer/VBoxContainer/GemsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_gem_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GemProgress" type="ProgressBar" parent="HudPanel/MarginContainer/VBoxContainer/GemsRow"]
+custom_minimum_size = Vector2(138, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gem_fill")
+max_value = 23.0
+show_percentage = false
+
+[node name="GemLabel" type="Label" parent="HudPanel/MarginContainer/VBoxContainer/GemsRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945, 0.961, 0.976, 1)
+theme_override_font_sizes/font_size = 14
+text = "0 / 23"
+
+[node name="HealthRow" type="HBoxContainer" parent="HudPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeartIcon" type="TextureRect" parent="HudPanel/MarginContainer/VBoxContainer/HealthRow"]
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthProgress" type="ProgressBar" parent="HudPanel/MarginContainer/VBoxContainer/HealthRow"]
+custom_minimum_size = Vector2(138, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HudPanel/MarginContainer/VBoxContainer/HealthRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945, 0.961, 0.976, 1)
+theme_override_font_sizes/font_size = 14
+text = "100 / 100"
+
+[node name="WinLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="WinLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.039, 0.078, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="WinLayer/Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinCard" type="PanelContainer" parent="WinLayer/Backdrop/CenterContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_win_card")
+
+[node name="MarginContainer" type="MarginContainer" parent="WinLayer/Backdrop/CenterContainer/WinCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TrophyIcon" type="TextureRect" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.984, 0.749, 0.141, 1)
+theme_override_font_sizes/font_size = 28
+text = "CONGRATULATIONS!"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Level 1 Complete!"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.796, 0.835, 0.882, 1)
+theme_override_font_sizes/font_size = 15
+text = "Gems Collected: 23 / 23"
+horizontal_alignment = 1
+
+[node name="ButtonsBox" type="VBoxContainer" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="NextLevelButton" type="Button" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green_hover")
+text = "Next Level"
+
+[node name="ReplayButton" type="Button" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(250, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945, 0.961, 0.976, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_hover")
+text = "Replay Level"
+
+[node name="MenuButton" type="Button" parent="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(250, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945, 0.961, 0.976, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_hover")
+text = "Main Menu"
+
+[connection signal="pressed" from="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox/ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="WinLayer/Backdrop/CenterContainer/WinCard/MarginContainer/VBoxContainer/ButtonsBox/MenuButton" to="." method="_on_menu_button_pressed"]

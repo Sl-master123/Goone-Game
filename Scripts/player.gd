@@ -3,13 +3,21 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-var health = 100
+const MAX_HEALTH = 100
+
+var health = MAX_HEALTH
+var is_dead = false
 
 @onready var anim=get_node("AnimationPlayer")
 @onready var healthlabel=get_node("Label")
 
+
+func _ready() -> void:
+	health = MAX_HEALTH
+
+
 func _physics_process(delta: float) -> void:
-	
+	health = clampi(health, 0, MAX_HEALTH)
 	healthlabel.text=str(health)
 	# Add the gravity.
 	if not is_on_floor():
@@ -40,7 +48,7 @@ func _physics_process(delta: float) -> void:
  
 	move_and_slide()
 	
-	if health<=0:
+	if health <= 0 and not is_dead:
+		is_dead = true
 		queue_free()
-		get_tree().change_scene_to_file("res://Scenes/Main.tscn")	
-		
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/Main.tscn")

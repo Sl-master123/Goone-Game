@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bmsm6mt7vni36" path="res://Scripts/player_dead_zone.gd" id="4_kldst"]
 [ext_resource type="PackedScene" uid="uid://d2nucg8i4i7um" path="res://Scenes/Gem.tscn" id="5_b2bpf"]
 [ext_resource type="PackedScene" path="res://Scenes/MobileControls.tscn" id="6_mctrl"]
+[ext_resource type="PackedScene" path="res://Scenes/GameHUD.tscn" id="7_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(754, 20)
@@ -17,6 +18,9 @@ metadata/_edit_horizontal_guides_ = [-110.0]
 [node name="GameManager" type="Node" parent="." unique_id=729492228]
 unique_name_in_owner = true
 script = ExtResource("1_7lihs")
+level_number = 1
+total_levels = 10
+next_level_scene = "res://Scenes/Level2.tscn"
 
 [node name="Label" type="Label" parent="GameManager" unique_id=321975973]
 offset_left = 2000.0
@@ -121,6 +125,8 @@ position = Vector2(1693, -82)
 z_index = 5
 
 [node name="MobileControls" parent="." instance=ExtResource("6_mctrl")]
+
+[node name="GameHUD" parent="." instance=ExtResource("7_hud")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=92847145]
 texture_filter = 1
